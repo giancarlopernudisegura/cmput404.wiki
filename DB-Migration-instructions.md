@@ -1,7 +1,7 @@
 ### To migrate DB
 from `/server`
 ```
-flask stamp head
-flask migrate
-flask upgrade
+flask db stamp head
+flask db migrate
+flask db upgrade
 ```
