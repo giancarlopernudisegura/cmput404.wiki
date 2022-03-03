@@ -74,15 +74,9 @@ Response:
 Response:
 ```json
 {
-    "type": "posts",
-    "items": [
-        {
+    [
 
-        }
-    ],
-     
-    "size": "2",
-    "page": ""
+    ]
 }
 ```
 
@@ -94,9 +88,19 @@ Response:
 - Auth required: No
 
 Response:
-- Bad/No contentType: `400 Bad Request`
-- Bad/No visibility: `400 Bad Request`
-- On valid: `200 OK`
+```json
+{
+    "type": "posts",
+    "items": [
+        {
+
+        }
+    ],
+     
+    "size": "2",
+    "page": ""
+}
+```
 ### Make post
 
 - Description: Make a post as an author. `author_id` and current logged in author must match
@@ -105,7 +109,9 @@ Response:
 - Auth required: Yes
 
 Response:
-`NONE`
+- Bad/No contentType: `400 Bad Request`
+- Bad/No visibility: `400 Bad Request`
+- On valid: `200 OK`
 
 ### Modify posts
 
@@ -114,12 +120,22 @@ Response:
 - Method: POST
 - Auth required: Yes
 
-Response:
+Request format:
 ```json
 {
-    
+    #author ID
+    "author":"234",
+    "title":"Awesome post",
+    "category":"Cool Posts",
+    "content":"This is a really cool post!",
+    "unlisted":"false",
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64
+    "visibility": "PUBLIC"#MUST BE: PUBLIC or FRIENDS
 }
 ```
+
+Response:
+- On valid: `200 OK`
 
 ### Create post
 
@@ -128,12 +144,21 @@ Response:
 - Method: PUT
 - Auth required: Yes
 
-Response:
+Request format:
 ```json
 {
-    
+    #author ID
+    "author":"234",
+    "title":"Awesome post",
+    "category":"Cool Posts",
+    "content":"This is a really cool post!",
+    "unlisted":"false",
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64
+    "visibility": "PUBLIC"#MUST BE: PUBLIC or FRIENDS
 }
 ```
+Response:
+- On valid: `201 Created`
 
 ### Remove post
 
@@ -143,11 +168,8 @@ Response:
 - Auth required: Yes
 
 Response:
-```json
-{
-    
-}
-```
+- On valid: `204 No Content`
+
 
 ## Comment Endpoint Details
 
