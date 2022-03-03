@@ -1,5 +1,6 @@
 # API Documentation
 
+This is the documentation for our API. Our service host is `https://tik-tak-toe-cmput404.herokuapp.com/`
 ## Endpoints Overview
 
 This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below (detail links in table).
