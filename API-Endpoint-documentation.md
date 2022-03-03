@@ -2,7 +2,7 @@
 
 ## Endpoints Overview
 
-This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below (Linked in table).
+This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below.
 
 | URI | Methods| auth required | Description | Details Links |
 | ----------- |----------- | ----------- | ----------- | ----------- |
@@ -32,11 +32,8 @@ This table is a general overview of all the API endpoints. For specific informat
 - Auth required: No
 
 Response:
-```json
-{
+- On valid: `200 OK`
 
-}
-```
 
 ### Get single author
 
@@ -46,9 +43,22 @@ Response:
 - Auth required: No
 
 Response:
+- On valid: 
 ```json
 {
-    
+    "type": "author",
+    #ID (int) representing the author
+    "id": "5",
+    #home host of author
+    "host": "http://127.0.0.1:5000/",
+    #author display name
+    "displayName": "NameMcNameyFace",
+    #URL to authors profile
+    "url": "http://127.0.0.1:5000/authors/5"
+    #GITHUB link to author profile
+    "github": "https://github.com/NameMcNameyFace"
+    #Profile picture (defaults to github profile image)
+    "profileImage": "https://avatars.githubusercontent.com/u/23874239874928374982374928347?v=4"
 }
 ```
 
@@ -64,7 +74,15 @@ Response:
 Response:
 ```json
 {
-    
+    "type": "posts",
+    "items": [
+        {
+
+        }
+    ],
+     
+    "size": "2",
+    "page": ""
 }
 ```
 
@@ -76,12 +94,9 @@ Response:
 - Auth required: No
 
 Response:
-```json
-{
-    
-}
-```
-
+- Bad/No contentType: `400 Bad Request`
+- Bad/No visibility: `400 Bad Request`
+- On valid: `200 OK`
 ### Make post
 
 - Description: Make a post as an author. `author_id` and current logged in author must match
