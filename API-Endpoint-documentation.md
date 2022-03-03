@@ -19,3 +19,241 @@
 | `/signup`|POST| | Sign up using github auth token|
 | `/login`|POST| | Sign in using github auth token|
 | `/logout`|| | Sign out current user|
+
+## Author Endpoint Details
+
+### Get all authors
+
+- Description: Get all authors
+- URI: `/authors`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+
+}
+```
+
+### Get single author
+
+- Description: Get single author
+- URI: `/authors/<int:author_id>`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+## Post Endpoint Details
+
+### Get single Post
+
+- Description: Get Single Post
+- URI: `/authors/<int:author_id>/posts/<int:post_id>`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Get Authors posts
+
+- Description: Get the entirety of a given authors posts
+- URI: `/authors/<int:author_id>/posts`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Make post
+
+- Description: Make a post as an author. `author_id` and current logged in author must match
+- URI: `/authors/<int:author_id>/posts`
+- Method: POST
+- Auth required: Yes
+
+Response:
+`NONE`
+
+### Modify posts
+
+- Description: Modify a given authors post.
+- URI: `/authors/<int:author_id>/posts/<int:post_id>`
+- Method: POST
+- Auth required: Yes
+
+Response:
+```json
+{
+    
+}
+```
+
+### Create post
+
+- Description: Create a post as an author
+- URI: `/authors/<int:author_id>/posts/<int:post_id>`
+- Method: PUT
+- Auth required: Yes
+
+Response:
+```json
+{
+    
+}
+```
+
+### Remove post
+
+- Description: Remove a post as an author
+- URI: `/authors/<int:author_id>/posts/<int:post_id>`
+- Method: DELETE
+- Auth required: Yes
+
+Response:
+```json
+{
+    
+}
+```
+
+## Comment Endpoint Details
+
+### Get post comments
+
+- Description: Get all the comments of a given post from a given author
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Create comment
+
+- Description: Create a comment on a given post 
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments`
+- Method: POST
+- Auth required: Yes
+
+Response:
+```json
+{
+    
+}
+```
+
+## Follower Endpoint Details
+
+### Get all authors followers 
+- Description: Get all authors that are following a given author
+- URI: `/authors/<int:author_id>/followers`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Check is following
+- Description: Check if a given author is following another specific author
+- URI: `/authors/<int:author_id>/followers/<int:follower_id>`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Stop following
+- Description: As an author, stop following a given author
+- URI: `/authors/<int:author_id>/followers/<int:follower_id>	`
+- Method: DELETE
+- Auth required: Yes
+
+Response:
+```json
+{
+    
+}
+```
+
+### Follow
+- Description: As an author, follow a given author
+- URI: `/authors/<int:author_id>/followers/<int:follower_id>`
+- Method: PUT
+- Auth required: Yes
+
+Response:
+```json
+{
+    
+}
+```
+
+## Sign in/Authentication Endpoint Details
+
+
+### Signup
+- Description: Create an author using a github auth token
+- URI: `/signup`
+- Method: POST
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Login
+- Description: Login as a given user using that users github auth token
+- URI: `/login`
+- Method: POST
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
+
+### Logout
+- Description: Sign out as the currently logged in user
+- URI: `/logout`
+- Method: ANY_METHOD
+- Auth required: No
+
+Response:
+```json
+{
+    
+}
+```
