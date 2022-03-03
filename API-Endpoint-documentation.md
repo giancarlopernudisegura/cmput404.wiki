@@ -34,7 +34,7 @@ Response:
 - On valid: `200 OK`
 
 
-***
+---
 ### Get single author
 - Description: Get single author
 - URI: `/authors/<int:author_id>`
@@ -61,7 +61,7 @@ Response:
 }
 ```
 
-***
+---
 ### Get single Post
 - Description: Get Single Post
 - URI: `/authors/<int:author_id>/posts/<int:post_id>`
@@ -77,7 +77,7 @@ Response:
 }
 ```
 
-***
+---
 ### Get Authors posts
 - Description: Get the entirety of a given authors posts
 - URI: `/authors/<int:author_id>/posts`
@@ -99,7 +99,7 @@ Response:
 }
 ```
 
-***
+---
 ### Make post
 - Description: Make a post as an author. `author_id` and current logged in author must match
 - URI: `/authors/<int:author_id>/posts`
@@ -111,7 +111,7 @@ Response:
 - Bad/No visibility: `400 Bad Request`
 - On valid: `200 OK`
 
-***
+---
 ### Modify posts
 
 - Description: Modify a given authors post.
@@ -136,7 +136,7 @@ Request format:
 Response:
 - On valid: `200 OK`
 
-***
+---
 ### Create post
 - Description: Create a post as an author
 - URI: `/authors/<int:author_id>/posts/<int:post_id>`
@@ -159,7 +159,7 @@ Request format:
 Response:
 - On valid: `201 Created`
 
-***
+---
 ### Remove post
 - Description: Remove a post as an author
 - URI: `/authors/<int:author_id>/posts/<int:post_id>`
@@ -170,7 +170,7 @@ Response:
 - On valid: `204 No Content`
 
 
-***
+---
 ### Get post comments
 - Description: Get all the comments of a given post from a given author
 - URI: `/authors/<int:author_id>/posts/<int:post_id>/comments`
@@ -184,7 +184,7 @@ Response:
 }
 ```
 
-***
+---
 ### Create comment
 - Description: Create a comment on a given post 
 - URI: `/authors/<int:author_id>/posts/<int:post_id>/comments`
@@ -204,7 +204,7 @@ Response:
 - On valid: `200 OK`
 
 
-***
+---
 ### Get all authors followers 
 - Description: Get all authors that are following a given author
 - URI: `/authors/<int:author_id>/followers`
@@ -218,7 +218,7 @@ Response:
 }
 ```
 
-***
+---
 ### Check is following
 - Description: Check if a given author is following another specific author
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>`
@@ -232,7 +232,7 @@ Response:
 }
 ```
 
-***
+---
 ### Stop following
 - Description: As an author, stop following a given author
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>	`
@@ -244,7 +244,7 @@ Response:
 - Follower not found: `404 not found`
 - On valid: `204 No Content`
 
-***
+---
 ### Follow
 - Description: As an author, follow a given author (follower_id)
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>`
@@ -257,7 +257,7 @@ Response:
 - On valid: `200 OK`
 
 
-***
+---
 ### Signup
 - Description: Create an author using a github auth token
 - URI: `/signup`
@@ -269,7 +269,7 @@ Response:
 - already signed up: `400 Bad Request`
 - On valid: `200 OK`
 
-***
+---
 ### Login
 - Description: Login as a given user using that users github auth token
 - URI: `/login`
@@ -282,7 +282,7 @@ Response:
 - On valid: `200 OK`
 
 
-***
+---
 ### Logout
 
 - Description: Sign out as the currently logged in user
