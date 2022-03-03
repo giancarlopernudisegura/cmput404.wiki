@@ -7,7 +7,8 @@
 | `/authors`    |GET  | |Get all authors  |
 | `/authors/<int:author_id>`|GET | |Get a single author|
 | `/authors/<int:author_id>/posts/<int:post_id>`|GET| |Get a single post|
-| `/authors/<int:author_id>/posts`|GET, POST | | Get an authors posts|
+| `/authors/<int:author_id>/posts`|GET| | Get an authors posts|
+| `/authors/<int:author_id>/posts`|POST | ✔ | Make a post|
 | `/authors/<int:author_id>/posts/<int:post_id>`|POST, PUT, DELETE | ✔| Modify, create or delete a post|
 | `/authors/<int:author_id>/posts/<int:post_id>/comments`|GET| | Get a post's comments|
 | `/authors/<int:author_id>/posts/<int:post_id>/comments`|POST|✔ | Create a comment on a post|
