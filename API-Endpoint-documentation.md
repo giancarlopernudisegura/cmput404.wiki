@@ -2,23 +2,25 @@
 
 ## Endpoints Overview
 
-| URI | Methods| auth required | Description | 
-| ----------- |----------- | ----------- | ----------- |
-| `/authors`    |GET  | |Get all authors  |
-| `/authors/<int:author_id>`|GET | |Get a single author|
-| `/authors/<int:author_id>/posts/<int:post_id>`|GET| |Get a single post|
-| `/authors/<int:author_id>/posts`|GET| | Get an authors posts|
-| `/authors/<int:author_id>/posts`|POST | ✔ | Make a post|
-| `/authors/<int:author_id>/posts/<int:post_id>`|POST, PUT, DELETE | ✔| Modify, create or delete a post|
-| `/authors/<int:author_id>/posts/<int:post_id>/comments`|GET| | Get a post's comments|
-| `/authors/<int:author_id>/posts/<int:post_id>/comments`|POST|✔ | Create a comment on a post|
-| `/authors/<int:author_id>/followers`|GET| | Get an authors followers|
-| `/authors/<int:author_id>/followers/<int:follower_id>`|GET| | Check if an author is a follower|
-| `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|
-| `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Star following an author|
-| `/signup`|POST| | Sign up using github auth token|
-| `/login`|POST| | Sign in using github auth token|
-| `/logout`|| | Sign out current user|
+This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below.
+
+| URI | Methods| auth required | Description | Details Links |
+| ----------- |----------- | ----------- | ----------- | ----------- |
+| `/authors`    |GET  | |Get all authors  |[GET](#get-all-authors)|
+| `/authors/<int:author_id>`|GET | |Get a single author|[GET](#get-single-author)|
+| `/authors/<int:author_id>/posts/<int:post_id>`|GET| |Get a single post|[GET](#get-single-post)|
+| `/authors/<int:author_id>/posts`|GET| | Get an authors posts|[GET](#get-authors-posts)|
+| `/authors/<int:author_id>/posts`|POST | ✔ | Make a post|[POST](#make-post)|
+| `/authors/<int:author_id>/posts/<int:post_id>`|POST, PUT, DELETE | ✔| Modify, create or delete a post|[POST](#modify-posts) [PUT](#create-post) [DELETE](#remove-post)|
+| `/authors/<int:author_id>/posts/<int:post_id>/comments`|GET| | Get a post's comments|[GET](#get-post-comments)|
+| `/authors/<int:author_id>/posts/<int:post_id>/comments`|POST|✔ | Create a comment on a post|[POST](#create-comment)|
+| `/authors/<int:author_id>/followers`|GET| | Get an authors followers|[GET](#get-all-authors-followers)|
+| `/authors/<int:author_id>/followers/<int:follower_id>`|GET| | Check if an author is a follower|[GET](#check-is-following)|
+| `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|[DELETE](#stop-following)|
+| `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Star following an author|[PUT](#follow)|
+| `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
+| `/login`|POST| | Sign in using github auth token|[POST](#login)|
+| `/logout`|any| | Sign out current user|[any](#logout)|
 
 ## Author Endpoint Details
 
