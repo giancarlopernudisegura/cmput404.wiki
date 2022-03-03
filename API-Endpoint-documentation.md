@@ -296,7 +296,36 @@ Response:
 Response:
 ```json
 {
-
+  "items": [
+    {
+      "displayName": "jasonexus",
+      "github": "https://github.com/dellahumanita",
+      "host": "http://192.168.1.76:5000/",
+      "id": 1,
+      "profileImage": "https://avatars.githubusercontent.com/u/20142047?v=4",
+      "type": "author",
+      "url": "http://192.168.1.76:5000/authors/1"
+    },
+    {
+      "displayName": "dalidia",
+      "github": "https://github.com/dellahumanita",
+      "host": "http://192.168.1.76:5000/",
+      "id": 3,
+      "profileImage": "https://avatars.githubusercontent.com/u/42719299?v=4",
+      "type": "author",
+      "url": "http://192.168.1.76:5000/authors/3"
+    },
+    {
+      "displayName": "dalidia",
+      "github": "https://github.com/dellahumanita",
+      "host": "http://192.168.1.76:5000/",
+      "id": 3,
+      "profileImage": "https://avatars.githubusercontent.com/u/42719299?v=4",
+      "type": "author",
+      "url": "http://192.168.1.76:5000/authors/3"
+    }
+  ],
+  "type": "followers"
 }
 ```
 
@@ -310,7 +339,18 @@ Response:
 Response:
 ```json
 {
-    
+  "items": [
+    {
+      "displayName": "della",
+      "github": "https://github.com/dellahumanita",
+      "host": "http://192.168.1.76:5000/",
+      "id": 2,
+      "profileImage": "https://avatars.githubusercontent.com/u/50651099?v=4",
+      "type": "author",
+      "url": "http://192.168.1.76:5000/authors/2"
+    }
+  ],
+  "type": "followers"
 }
 ```
 
