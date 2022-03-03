@@ -239,40 +239,6 @@ Response:
 Response:
 ```json
 {
-    
-}
-```
-
----
-### Create comment
-- Description: Create a comment on a given post 
-- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments`
-- Method: POST
-- Auth required: Yes
-
-Request format:
-```json
-{
-    "title": "great comment!",
-    "content": "Woah I really love this post",
-    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64,}
-```
-
-Response:
-- Bad/no contentType: `400 Bad Request`
-- On valid: `200 OK`
-
-
----
-### Get all authors followers 
-- Description: Get all authors that are following a given author
-- URI: `/authors/<int:author_id>/followers`
-- Method: GET
-- Auth required: No
-
-Response:
-```json
-{
   "comments": [
     {
       "author": {
@@ -296,6 +262,41 @@ Response:
   "post": "http://192.168.1.76:5000/authors/1/posts/1",
   "size": 1,
   "type": "comments"
+}
+```
+
+---
+### Create comment
+- Description: Create a comment on a given post 
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments`
+- Method: POST
+- Auth required: Yes
+
+Request format:
+```json
+{
+    "title": "great comment!",
+    "content": "Woah I really love this post",
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64,
+    }
+```
+
+Response:
+- Bad/no contentType: `400 Bad Request`
+- On valid: `200 OK`
+
+
+---
+### Get all authors followers 
+- Description: Get all authors that are following a given author
+- URI: `/authors/<int:author_id>/followers`
+- Method: GET
+- Auth required: No
+
+Response:
+```json
+{
+
 }
 ```
 
