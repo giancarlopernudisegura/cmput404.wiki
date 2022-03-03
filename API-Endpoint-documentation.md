@@ -2,7 +2,7 @@
 
 ## Endpoints Overview
 
-This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below.
+This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below (detail links in table).
 
 | URI | Methods| auth required | Description | Details Links |
 | ----------- |----------- | ----------- | ----------- | ----------- |
