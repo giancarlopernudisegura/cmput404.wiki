@@ -14,4 +14,4 @@ flask db upgrade
 ```
 
 
-If the migration is broken because of an empty db, in a worst case scenario run `flask db stamp head` before running `migrate`. 
+If the migration is broken because of an empty db and you absolutely need the tables filled, in a worst case scenario run `flask db stamp head` before running `migrate`. 
