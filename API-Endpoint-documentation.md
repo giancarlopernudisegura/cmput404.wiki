@@ -71,15 +71,44 @@ Response:
 Response:
 ```json
 {
-    [
-
-    ]
+  "author": {
+    "displayName": "Pegmode",
+    "github": "https://github.com/dellahumanita",
+    "host": "http://192.168.1.76:5000/",
+    "id": 5,
+    "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4",
+    "type": "author",
+    "url": "http://192.168.1.76:5000/authors/5"
+  },
+  "categories": [
+    "kgmqp"
+  ],
+  "comments": "http://192.168.1.76:5000/authors/5/posts/2/comments",
+  "commentsSrc": {
+    "comments": [],
+    "id": "http://192.168.1.76:5000/authors/5/posts/2/comments",
+    "page": 1,
+    "post": "http://192.168.1.76:5000/authors/5/posts/2",
+    "size": 0,
+    "type": "comments"
+  },
+  "contentType": "text/plain",
+  "count": 0,
+  "description": "He were playing a game We are talking He were speaking I is speaking",
+  "id": 2,
+  "origin": "http://192.168.1.76:5000/authors/5/posts/2",
+  "published": "2022-03-02T10:31:41.149899",
+  "source": "http://192.168.1.76:5000/authors/5/posts/2",
+  "title": "I are talking",
+  "type": "post",
+  "unlisted": false,
+  "visibility": "PUBLIC"
 }
 ```
 
 ---
 ### Get Authors posts
-- Description: Get the entirety of a given authors posts
+- Description: Get the entirety of a given authors posts, supports pagination
 - URI: `/authors/<int:author_id>/posts`
 - Method: GET
 - Auth required: No
@@ -87,15 +116,45 @@ Response:
 Response:
 ```json
 {
-    "type": "posts",
-    "items": [
-        {
-
-        }
-    ],
-     
-    "size": "2",
-    "page": ""
+  "items": [
+    {
+      "author": {
+        "displayName": "della",
+        "github": "https://github.com/dellahumanita",
+        "host": "http://192.168.1.76:5000/",
+        "id": 2,
+        "profileImage": "https://avatars.githubusercontent.com/u/50651099?v=4",
+        "type": "author",
+        "url": "http://192.168.1.76:5000/authors/2"
+      },
+      "categories": [
+        "xbxlm"
+      ],
+      "comments": "http://192.168.1.76:5000/authors/2/posts/5/comments",
+      "commentsSrc": {
+        "comments": [],
+        "id": "http://192.168.1.76:5000/authors/2/posts/5/comments",
+        "page": 1,
+        "post": "http://192.168.1.76:5000/authors/2/posts/5",
+        "size": 0,
+        "type": "comments"
+      },
+      "contentType": "text/plain",
+      "count": 0,
+      "description": "Jim were speaking We is talking",
+      "id": 5,
+      "origin": "http://192.168.1.76:5000/authors/2/posts/5",
+      "published": "2022-03-02T10:31:41.150557",
+      "source": "http://192.168.1.76:5000/authors/2/posts/5",
+      "title": "I is watching television",
+      "type": "post",
+      "unlisted": true,
+      "visibility": "PUBLIC"
+    }
+  ],
+  "page": 1,
+  "size": 1,
+  "type": "posts"
 }
 ```
 
@@ -214,7 +273,29 @@ Response:
 Response:
 ```json
 {
-    
+  "comments": [
+    {
+      "author": {
+        "displayName": "jasonexus",
+        "github": "https://github.com/dellahumanita",
+        "host": "http://192.168.1.76:5000/",
+        "id": 1,
+        "profileImage": "https://avatars.githubusercontent.com/u/20142047?v=4",
+        "type": "author",
+        "url": "http://192.168.1.76:5000/authors/1"
+      },
+      "comment": "Awesome post!",
+      "contentType": "text/plain",
+      "id": "http://192.168.1.76:5000/authors/1/posts/1/comments/1",
+      "published": "2022-03-02T10:31:41.149899",
+      "type": "comment"
+    }
+  ],
+  "id": "http://192.168.1.76:5000/authors/1/posts/1/comments",
+  "page": 1,
+  "post": "http://192.168.1.76:5000/authors/1/posts/1",
+  "size": 1,
+  "type": "comments"
 }
 ```
 
