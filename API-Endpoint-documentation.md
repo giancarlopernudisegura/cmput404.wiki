@@ -194,12 +194,17 @@ Response:
 - Method: POST
 - Auth required: Yes
 
-Response:
+Request format:
 ```json
 {
-    
-}
+    "title": "great comment!",
+    "content": "Woah I really love this post",
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64,}
 ```
+
+Response:
+- Bad/no contentType: `400 Bad Request`
+- On valid: `200 OK`
 
 ## Follower Endpoint Details
 
@@ -236,24 +241,21 @@ Response:
 - Auth required: Yes
 
 Response:
-```json
-{
-    
-}
-```
+- Not auth: `401 Unauthorized`
+- Follower not found: `404 not found`
+- On valid: `204 No Content`
 
 ### Follow
-- Description: As an author, follow a given author
+- Description: As an author, follow a given author (follower_id)
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>`
 - Method: PUT
 - Auth required: Yes
 
 Response:
-```json
-{
-    
-}
-```
+- tried to follow self: `403 Forbidden`
+- already following: `400 Bad Request`
+- On valid: `200 OK`
+
 
 ## Sign in/Authentication Endpoint Details
 
@@ -265,11 +267,9 @@ Response:
 - Auth required: No
 
 Response:
-```json
-{
-    
-}
-```
+- no token: `401 Unauthorized`
+- already signed up: `400 Bad Request`
+- On valid: `200 OK`
 
 ### Login
 - Description: Login as a given user using that users github auth token
@@ -278,11 +278,10 @@ Response:
 - Auth required: No
 
 Response:
-```json
-{
-    
-}
-```
+- no token: `401 Unauthorized`
+- hasn't signed up yet: `400 Bad Request`
+- On valid: `200 OK`
+
 
 ### Logout
 - Description: Sign out as the currently logged in user
@@ -291,8 +290,4 @@ Response:
 - Auth required: No
 
 Response:
-```json
-{
-    
-}
-```
+- On valid: `200 OK`
