@@ -1,6 +1,7 @@
 # API Documentation
 
 This is the documentation for our API. Our service host is `https://tik-tak-toe-cmput404.herokuapp.com/`.
+
 NOTE: Request formats documented as json require json. Other cases are explicitly specified (http form).
 ## Endpoints Overview
 
@@ -192,7 +193,7 @@ Request format:
     "category":"Cool Posts",
     "content":"This is a really cool post!",
     "unlisted":"false",
-    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png or image/jpeg,
     "visibility": "PUBLIC"#MUST BE: PUBLIC or FRIENDS
 }
 ```
@@ -216,7 +217,7 @@ Request format:
     "category":"Cool Posts",
     "content":"This is a really cool post!",
     "unlisted":"false",
-    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png or image/jpeg,
     "visibility": "PUBLIC"#MUST BE: PUBLIC or FRIENDS
 }
 ```
@@ -282,7 +283,7 @@ Request format:
 {
     "title": "great comment!",
     "content": "Woah I really love this post",
-    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png;base64 or image/jpeg;base64,
+    "contentType":"text/plain", #MUST BE: text/plain, text/markdown, image/png or image/jpeg,
     }
 ```
 
