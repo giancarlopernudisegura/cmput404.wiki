@@ -477,7 +477,6 @@ Request format:
 ```json
 {
     "type": "post",#MUST be "post", "comment" or "like"
-
     }
 ```
 
