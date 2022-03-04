@@ -335,7 +335,7 @@ Response:
 
 ---
 ### Check is following
-- Description: Check if a given author is following another specific author
+- Description: Check if a given author(follower) is following another specific author
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>`
 - Method: GET
 - Auth required: No
@@ -360,7 +360,7 @@ Response:
 
 ---
 ### Stop following
-- Description: As an author, stop following a given author
+- Description: As an author(follower), stop following a given author
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>	`
 - Method: DELETE
 - Auth required: Yes
@@ -372,7 +372,7 @@ Response:
 
 ---
 ### Follow
-- Description: As an author, follow a given author (follower_id)
+- Description: As an author(follower), follow a given author 
 - URI: `/authors/<int:author_id>/followers/<int:follower_id>`
 - Method: PUT
 - Auth required: Yes
