@@ -476,7 +476,7 @@ Response:
 Request format:
 ```json
 {
-    "type": "great comment!",
+    "type": "post",#MUST be "post", "comment" or "like"
 
     }
 ```
