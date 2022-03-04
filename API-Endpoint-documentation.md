@@ -23,8 +23,8 @@ This table is a general overview of all the API endpoints. For specific informat
 | `/authors/<int:author_id>/inbox`|GET, POST|✔ | Get Author inbox|[GET](#Get-inbox), [POST](#Post-inbox)
 | `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
 | `/login`|POST| | Sign in using github auth token|[POST](#login)|
-| `/logout`|any| | Sign out current user|[any](#logout)|
-| `/user_me`|GET| | Verify is user is logged in|[GET](#verify-login)|
+| `/logout`|any|✔ | Sign out current user|[any](#logout)|
+| `/user_me`|GET|✔ | Verify is user is logged in|[GET](#verify-login)|
 
 ## Endpoint Details
 
@@ -468,15 +468,16 @@ Response:
 
 ---
 ### Post inbox
-- Description: As an authenticated author, get an inobx
+- Description: As an authenticated author, post to your inobx
 - URI: `/authors/<int:author_id>/inbox`
-- Method: GET
+- Method: POST
 - Auth required: Yes
 
 Request format:
 ```json
 {
     "type": "post",#MUST be "post", "comment" or "like"
+    "id": "23"#Reference to the object to add to inbox (post, comment, like)
     }
 ```
 
@@ -518,7 +519,7 @@ Response:
 - Description: Sign out as the currently logged in user
 - URI: `/logout`
 - Method: ANY_METHOD
-- Auth required: No
+- Auth required: Yes
 
 Response:
 - On valid: `200 OK`
