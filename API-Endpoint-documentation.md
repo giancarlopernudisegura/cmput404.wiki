@@ -1,6 +1,7 @@
 # API Documentation
 
-This is the documentation for our API. Our service host is `https://tik-tak-toe-cmput404.herokuapp.com/`
+This is the documentation for our API. Our service host is `https://tik-tak-toe-cmput404.herokuapp.com/`.
+NOTE: Request formats documented as json require json. Other cases are explicitly specified (http form).
 ## Endpoints Overview
 
 This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below (detail links in table).
@@ -12,16 +13,18 @@ This table is a general overview of all the API endpoints. For specific informat
 | `/authors/<int:author_id>/posts/<int:post_id>`|GET| |Get a single post|[GET](#get-single-post)|
 | `/authors/<int:author_id>/posts`|GET| | Get an authors posts|[GET](#get-authors-posts)|
 | `/authors/<int:author_id>/posts`|POST | ✔ | Make a post|[POST](#make-post)|
-| `/authors/<int:author_id>/posts/<int:post_id>`|POST, PUT, DELETE | ✔| Modify, create or delete a post|[POST](#modify-posts) [PUT](#create-post) [DELETE](#remove-post)|
+| `/authors/<int:author_id>/posts/<int:post_id>`|POST, PUT, DELETE | ✔| Modify, create or delete a post|[POST](#modify-posts), [PUT](#create-post), [DELETE](#remove-post)|
 | `/authors/<int:author_id>/posts/<int:post_id>/comments`|GET| | Get a post's comments|[GET](#get-post-comments)|
 | `/authors/<int:author_id>/posts/<int:post_id>/comments`|POST|✔ | Create a comment on a post|[POST](#create-comment)|
 | `/authors/<int:author_id>/followers`|GET| | Get an authors followers|[GET](#get-all-authors-followers)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|GET| | Check if an author is a follower|[GET](#check-is-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|[DELETE](#stop-following)|
-| `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Star following an author|[PUT](#follow)|
+| `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Start following an author|[PUT](#follow)|
+| `/authors/<int:author_id>/inbox`|GET, POST|✔ | Get Author inbox|[GET](#Get-inbox), [POST](Post-inbox))
 | `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
 | `/login`|POST| | Sign in using github auth token|[POST](#login)|
 | `/logout`|any| | Sign out current user|[any](#logout)|
+| `/user_me`|GET| | Verify is user is logged in|[GET](#verify-login)|
 
 ## Endpoint Details
 
@@ -379,6 +382,104 @@ Response:
 - already following: `400 Bad Request`
 - On valid: `200 OK`
 
+---
+### Get inbox
+- Description: As an authenticated author, get an inobx
+- URI: `/authors/<int:author_id>/inbox`
+- Method: GET
+- Auth required: Yes
+
+Response:
+```json
+{
+  "author": "http://192.168.1.76:5000/authors/5",
+  "items": [
+    {
+      "author": {
+        "displayName": "Pegmode",
+        "github": "https://github.com/Pegmode",
+        "host": "http://192.168.1.76:5000/",
+        "id": 5,
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4",
+        "type": "author",
+        "url": "http://192.168.1.76:5000/authors/5"
+      },
+      "categories": [
+        "testCategory"
+      ],
+      "comments": "http://192.168.1.76:5000/authors/5/posts/2/comments",
+      "commentsSrc": {
+        "comments": [
+          {
+            "author": {
+              "displayName": "jasonexus",
+              "github": "https://github.com/jasonexus",
+              "host": "http://192.168.1.76:5000/",
+              "id": 1,
+              "profileImage": "https://avatars.githubusercontent.com/u/20142047?v=4",
+              "type": "author",
+              "url": "http://192.168.1.76:5000/authors/1"
+            },
+            "comment": "Awesome post!",
+            "contentType": "text/plain",
+            "id": "http://192.168.1.76:5000/authors/1/posts/1/comments/1",
+            "published": "2022-03-02T10:31:41.149899",
+            "type": "comment"
+          },
+          {
+            "author": {
+              "displayName": "Pegmode",
+              "github": "https://github.com/Pegmode",
+              "host": "http://192.168.1.76:5000/",
+              "id": 5,
+              "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4",
+              "type": "author",
+              "url": "http://192.168.1.76:5000/authors/5"
+            },
+            "comment": "this comment was made automatically",
+            "contentType": "text/plain",
+            "id": "http://192.168.1.76:5000/authors/5/posts/1/comments/2",
+            "published": "2022-03-04T03:07:25.442830",
+            "type": "comment"
+          }
+        ],
+        "id": "http://192.168.1.76:5000/authors/5/posts/2/comments",
+        "page": 1,
+        "post": "http://192.168.1.76:5000/authors/5/posts/2",
+        "size": 2,
+        "type": "comments"
+      },
+      "contentType": "text/plain",
+      "count": 0,
+      "description": "woahwoah",
+      "id": 2,
+      "origin": "http://192.168.1.76:5000/authors/5/posts/2",
+      "published": "2022-03-02T10:31:41.149899",
+      "source": "http://192.168.1.76:5000/authors/5/posts/2",
+      "title": "cringe",
+      "type": "post",
+      "unlisted": false,
+      "visibility": "PUBLIC"
+    }
+  ],
+  "type": "inbox"
+}
+```
+
+---
+### Post inbox
+- Description: As an authenticated author, get an inobx
+- URI: `/authors/<int:author_id>/inbox`
+- Method: GET
+- Auth required: Yes
+
+Request format:
+```json
+{
+    "type": "great comment!",
+
+    }
+```
 
 ---
 ### Signup
@@ -386,6 +487,9 @@ Response:
 - URI: `/signup`
 - Method: POST
 - Auth required: No
+
+Request format:
+- http form: `token=USER_GIT_TOKEN`
 
 Response:
 - no token: `401 Unauthorized`
@@ -398,6 +502,10 @@ Response:
 - URI: `/login`
 - Method: POST
 - Auth required: No
+
+Request format:
+- http form: `token=USER_GIT_TOKEN`
+
 
 Response:
 - no token: `401 Unauthorized`
@@ -412,6 +520,16 @@ Response:
 - URI: `/logout`
 - Method: ANY_METHOD
 - Auth required: No
+
+Response:
+- On valid: `200 OK`
+
+---
+### verify-login
+- Description: Verify that the session is authenticated
+- URI: `/logout`
+- Method: GET
+- Auth required: Yes
 
 Response:
 - On valid: `200 OK`
