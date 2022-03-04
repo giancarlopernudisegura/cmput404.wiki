@@ -20,7 +20,7 @@ This table is a general overview of all the API endpoints. For specific informat
 | `/authors/<int:author_id>/followers/<int:follower_id>`|GET| | Check if an author is a follower|[GET](#check-is-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|[DELETE](#stop-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Start following an author|[PUT](#follow)|
-| `/authors/<int:author_id>/inbox`|GET, POST|✔ | Get Author inbox|[GET](#Get-inbox), [POST](Post-inbox))
+| `/authors/<int:author_id>/inbox`|GET, POST|✔ | Get Author inbox|[GET](#Get-inbox), [POST](#Post-inbox)
 | `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
 | `/login`|POST| | Sign in using github auth token|[POST](#login)|
 | `/logout`|any| | Sign out current user|[any](#logout)|
