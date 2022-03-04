@@ -22,7 +22,7 @@ This table is a general overview of all the API endpoints. For specific informat
 | `/authors/<int:author_id>/followers/<int:follower_id>`|GET| | Check if an author is a follower|[GET](#check-is-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|[DELETE](#stop-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Start following an author|[PUT](#follow)|
-| `/authors/<int:author_id>/inbox`|GET, POST|✔ | Get Author inbox|[GET](#get-inbox), [POST](#post-inbox)
+| `/authors/<int:author_id>/inbox`|GET, POST, DELETE|✔ | Get, Update or Delete Author inbox|[GET](#get-inbox), [POST](#post-inbox), [DELETE](#remove-inbox)
 | `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
 | `/login`|POST| | Sign in using github auth token|[POST](#login)|
 | `/logout`|any|✔ | Sign out current user|[any](#logout)|
@@ -481,7 +481,7 @@ Response:
 
 ---
 ### Post inbox
-- Description: As an authenticated author, post to your inobx
+- Description: As an authenticated author, post an update to your inobx
 - URI: `/authors/<int:author_id>/inbox`
 - Method: POST
 - Auth required: Yes
@@ -493,6 +493,18 @@ Request format:
     "id": "23"#Reference to the object to add to inbox (post, comment, like)
     }
 ```
+
+---
+### Remove inbox
+- Description: As an authenticated author, completely clear inbox
+- URI: `/authors/<int:author_id>/inbox`
+- Method: DELETE
+- Auth required: Yes
+
+Response:
+- Not Authed: `401 Unauthorized`
+- On valid: `200 OK`
+
 
 ---
 ### Signup
