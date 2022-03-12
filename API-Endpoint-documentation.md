@@ -23,6 +23,9 @@ This table is a general overview of all the API endpoints. For specific informat
 | `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|[DELETE](#stop-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Start following an author|[PUT](#follow)|
 | `/authors/<int:author_id>/inbox`|GET, POST, DELETE|✔ | Get, Update or Delete Author inbox|[GET](#get-inbox), [POST](#post-inbox), [DELETE](#remove-inbox)
+| `/authors/<int:author_id>/posts/<int:post_id>/likes`|GET| | Get a Post's like|[GET](#get-post-like)
+| `/authors/<int:author_id>/posts/<int:post_id>/comments/<int:comment_id>/likes`|GET| | Get a comment's likes|[GET](#get-comment-likes)
+| `/authors/<int:author_id>/liked`|GET| | Get an authors likes|[GET](#get-author-liked)
 | `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
 | `/login`|POST| | Sign in using github auth token|[POST](#login)|
 | `/logout`|any|✔ | Sign out current user|[any](#logout)|
@@ -504,6 +507,142 @@ Request format:
 Response:
 - Not Authed: `401 Unauthorized`
 - On valid: `200 OK`
+
+---
+### get post like
+- Description: Get a post's likes
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/likes`
+- Method: GET
+- Auth required: NO
+
+Response:
+```json
+{
+  "likes": [
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "Pegmode", 
+        "github": "https://github.com/Pegmode", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 5, 
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/5"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/5/posts/2", 
+      "summary": "Pegmode Liked your post", 
+      "type": "Like"
+    }, 
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "dalidia", 
+        "github": "https://github.com/dalidia", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 3, 
+        "profileImage": "https://avatars.githubusercontent.com/u/42719299?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/3"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/3/posts/2", 
+      "summary": "dalidia Liked your post", 
+      "type": "Like"
+    }
+  ]
+}
+```
+
+---
+### get comment likes
+- Description: Get a comment's likes
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments/<int:comment_id>/likes`
+- Method: GET
+- Auth required: NO
+- 
+Response:
+```json
+{
+  "likes": [
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "Pegmode", 
+        "github": "https://github.com/Pegmode", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 5, 
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/5"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/5/posts/1/comments/1", 
+      "summary": "Pegmode Liked your comment", 
+      "type": "Like"
+    }
+  ]
+}
+```
+
+---
+### get author liked
+- Description: Get an author's likes
+- URI: `/authors/<int:author_id>/liked`
+- Method: GET
+- Auth required: NO
+
+Response:
+```json
+{
+  "items": [
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "Pegmode", 
+        "github": "https://github.com/Pegmode", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 5, 
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/5"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/5/posts/1/comments/1", 
+      "summary": "Pegmode Liked your comment", 
+      "type": "Like"
+    }, 
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "Pegmode", 
+        "github": "https://github.com/Pegmode", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 5, 
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/5"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/5/posts/2", 
+      "summary": "Pegmode Liked your post", 
+      "type": "Like"
+    }, 
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "Pegmode", 
+        "github": "https://github.com/Pegmode", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 5, 
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/5"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/5/posts/5", 
+      "summary": "Pegmode Liked your post", 
+      "type": "Like"
+    }
+  ], 
+  "type": "liked"
+}
+```
 
 
 ---
