@@ -5,7 +5,7 @@ This is the documentation for our API. Our service host is `https://tik-tak-toe-
 NOTE: Request formats documented as json require json. Other cases are explicitly specified (http form).
 ## Endpoints Overview
 
-This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below (detail links in table).
+This table is a general overview of all the API endpoints. For specific information such as response visit that endpoint's detailed explanation below (detail links in table). Scroll the table to the right to view the detail links if they're not visible on your browser.
 
 | URI | Methods| auth required | Description | Details Links |
 | ----------- |----------- | ----------- | ----------- | ----------- |
