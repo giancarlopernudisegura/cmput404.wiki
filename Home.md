@@ -6,4 +6,4 @@ Welcome to the cmput404 wiki!
 
 # Internal Docs
 - [Migration Instructions](https://github.com/giancarlopernudisegura/cmput404/wiki/DB-Migration-instructions)
-- [Unit Test Instructions](o-run-unit-tests)
+- [Unit Test Instructions](https://github.com/giancarlopernudisegura/cmput404/wiki/How-to-run-unit-tests)
