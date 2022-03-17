@@ -23,8 +23,10 @@ This table is a general overview of all the API endpoints. For specific informat
 | `/authors/<int:author_id>/followers/<int:follower_id>`|DELETE|✔ | Stop following an author|[DELETE](#stop-following)|
 | `/authors/<int:author_id>/followers/<int:follower_id>`|PUT|✔ | Start following an author|[PUT](#follow)|
 | `/authors/<int:author_id>/inbox`|GET, POST, DELETE|✔ | Get, Update or Delete Author inbox|[GET](#get-inbox), [POST](#post-inbox), [DELETE](#remove-inbox)
-| `/authors/<int:author_id>/posts/<int:post_id>/likes`|GET| | Get a Post's like|[GET](#get-post-like)
+| `/authors/<int:author_id>/posts/<int:post_id>/likes`|GET| | Get a Post's likes|[GET](#get-post-like)
+| `/authors/<int:author_id>/posts/<int:post_id>/likes`|PUT, DELETE| | Add or remove a Post's like|[PUT](#create-post-like), [DELETE](#remove-post-like)
 | `/authors/<int:author_id>/posts/<int:post_id>/comments/<int:comment_id>/likes`|GET| | Get a comment's likes|[GET](#get-comment-likes)
+| `/authors/<int:author_id>/posts/<int:post_id>/comments/<int:comment_id>/likes`|PUT, DELETE| | Add or remove a comment's like|[PUT](#add-comment-like), [DELETE](#remove-comment-like)
 | `/authors/<int:author_id>/liked`|GET| | Get an authors likes|[GET](#get-author-liked)
 | `/signup`|POST| | Sign up using github auth token|[POST](#signup)|
 | `/login`|POST| | Sign in using github auth token|[POST](#login)|
@@ -552,6 +554,33 @@ Response:
   ]
 }
 ```
+---
+### create post like
+- Description: As a logged in author, like a post.
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/likes`
+- Method: PUT
+- Auth required: NO
+
+Response:
+- Post does not exist: `404 Not Found`
+- Post and Post author in uri does not match: `400 Bad Request`
+- Author already liked post: `409 Conflict`
+- On valid: `201 Created`
+- Post is private and you do not have permission to view the post: `401 Unauthorized`
+
+---
+### remove post like
+- Description: As a logged in author, remove your like on a post
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/likes`
+- Method: PUT
+- Auth required: NO
+
+Response:
+- Post does not exist: `404 Not Found`
+- Post and Post author in uri does not match: `400 Bad Request`
+- Post has not been liked by current author: `404 Not Found`
+- On valid: `204 No Content`
+- Post is private and you do not have permission to view the post: `401 Unauthorized`
 
 ---
 ### get comment likes
@@ -582,6 +611,39 @@ Response:
   ]
 }
 ```
+
+---
+### add comment like
+- Description: As a logged in author, add a like to a comment
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments/<int:comment_id>/likes`
+- Method: PUT
+- Auth required: NO
+
+Response:
+- Post does not exist: `404 Not Found`
+- Comment does not exist: `404 Not Found`
+- Post <=> Author or Post <=> Comment do not match: `404 Not Found`
+- Post and Post author in uri does not match: `400 Bad Request`
+- Comment has already been liked by current author: `409 Conflict`
+- On valid: `201 Created`
+- Post is private and you do not have permission to view the post: `401 Unauthorized`
+
+---
+### remove comment like
+- Description: As a logged in author,  remove your like from a comment
+- URI: `/authors/<int:author_id>/posts/<int:post_id>/comments/<int:comment_id>/likes`
+- Method: PUT
+- Auth required: NO
+
+Response:
+- Post does not exist: `404 Not Found`
+- Comment does not exist: `404 Not Found`
+- Post <=> Author or Post <=> Comment do not match: `404 Not Found`
+- Post and Post author in uri does not match: `400 Bad Request`
+- Comment has not been liked by current author: `404 Not Found`
+- On valid: `204 No Content`
+- Post is private and you do not have permission to view the post: `401 Unauthorized`
+
 
 ---
 ### get author liked
