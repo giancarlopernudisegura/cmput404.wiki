@@ -546,7 +546,7 @@ Response(like):
 Request format:
 ```json
 {
-    "type": "post",#MUST be "post", "comment" or "like"
+    "type": "post",#MUST be "post", "follow" or "like"
     "id": "23"#Reference to the object to add to inbox (post, follow, like)
     }
 ```
