@@ -407,7 +407,7 @@ Response:
 - Method: GET
 - Auth required: Yes
 
-Response:
+Response(Post):
 ```json
 {
   "author": "http://192.168.1.76:5000/authors/5",
@@ -482,8 +482,60 @@ Response:
   ],
   "type": "inbox"
 }
-```
 
+```
+Response(request):
+```json
+
+{
+  "author": "http://192.168.1.76:5000/authors/5", 
+  "items": [
+    {
+      "items": [
+        {
+          "displayName": "della", 
+          "github": "https://github.com/dellahumanita", 
+          "host": "http://192.168.1.76:5000/", 
+          "id": 2, 
+          "isAdmin": false, 
+          "isVerified": true, 
+          "profileImage": "https://avatars.githubusercontent.com/u/50651099?v=4", 
+          "type": "author", 
+          "url": "http://192.168.1.76:5000/authors/2"
+        }
+      ], 
+      "type": "followers"
+    }
+  ], 
+  "type": "inbox"
+}
+```
+Response(like):
+```json
+{
+  "author": "http://192.168.1.76:5000/authors/5", 
+  "items": [
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "della", 
+        "github": "https://github.com/dellahumanita", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 2, 
+        "isAdmin": false, 
+        "isVerified": true, 
+        "profileImage": "https://avatars.githubusercontent.com/u/50651099?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/2"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/2/posts/2", 
+      "summary": "della Liked your post", 
+      "type": "Like"
+    }
+  ], 
+  "type": "inbox"
+}
+```
 ---
 ### Post inbox
 - Description: As an authenticated author, post an update to your inobx
