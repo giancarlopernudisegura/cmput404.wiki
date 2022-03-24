@@ -624,7 +624,7 @@ Response:
 ### remove post like
 - Description: As a logged in author, remove your like on a post
 - URI: `/authors/<int:author_id>/posts/<int:post_id>/likes`
-- Method: PUT
+- Method: DELETE
 - Auth required: NO
 
 Response:
