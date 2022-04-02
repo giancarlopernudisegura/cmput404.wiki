@@ -538,19 +538,88 @@ Response(like):
 ```
 ---
 ### Post inbox
-- Description: As an authenticated author, post an update to your inobx
+- Description: As an authenticated author, post an update to your inbox
 - URI: `/authors/<int:author_id>/inbox`
 - Method: POST
 - Auth required: Yes
 
-Request format:
+send a post, follow or like or comment object to the inbox
+
+Request format:  
+example:post
 ```json
 {
-    "type": "post",#MUST be "post", "follow" or "like"
-    "id": "23"#Reference to the object to add to inbox (post, follow, like)
+  "author": {
+    "displayName": "Pegmode",
+    "github": "https://github.com/dellahumanita",
+    "host": "http://192.168.1.76:5000/",
+    "id": 5,
+    "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4",
+    "type": "author",
+    "url": "http://192.168.1.76:5000/authors/5"
+  },
+  "categories": [
+    "kgmqp"
+  ],
+  "comments": "http://192.168.1.76:5000/authors/5/posts/2/comments",
+  "commentsSrc": {
+    "comments": [],
+    "id": "http://192.168.1.76:5000/authors/5/posts/2/comments",
+    "page": 1,
+    "post": "http://192.168.1.76:5000/authors/5/posts/2",
+    "size": 0,
+    "type": "comments"
+  },
+  "contentType": "text/plain",
+  "count": 0,
+  "description": "He were playing a game We are talking He were speaking I is speaking",
+  "id": 2,
+  "origin": "http://192.168.1.76:5000/authors/5/posts/2",
+  "published": "2022-03-02T10:31:41.149899",
+  "source": "http://192.168.1.76:5000/authors/5/posts/2",
+  "title": "I are talking",
+  "type": "post",
+  "unlisted": false,
+  "visibility": "PUBLIC"
     }
 ```
+example:follow
 
+```json
+{
+  "items": [
+    {
+      "displayName": "della",
+      "github": "https://github.com/dellahumanita",
+      "host": "http://192.168.1.76:5000/",
+      "id": 2,
+      "profileImage": "https://avatars.githubusercontent.com/u/50651099?v=4",
+      "type": "author",
+      "url": "http://192.168.1.76:5000/authors/2"
+    }
+  ],
+  "type": "followers"
+}
+```
+
+example:like
+```json
+    {
+      "@context": "https://www.w3.org/ns/activitystreams", 
+      "author": {
+        "displayName": "Pegmode", 
+        "github": "https://github.com/Pegmode", 
+        "host": "http://192.168.1.76:5000/", 
+        "id": 5, 
+        "profileImage": "https://avatars.githubusercontent.com/u/738053?v=4", 
+        "type": "author", 
+        "url": "http://192.168.1.76:5000/authors/5"
+      }, 
+      "object": "http://192.168.1.76:5000/authors/5/posts/5", 
+      "summary": "Pegmode Liked your post", 
+      "type": "Like"
+    }
+```
 ---
 ### Remove inbox
 - Description: As an authenticated author, completely clear inbox
